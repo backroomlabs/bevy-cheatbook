@@ -3,19 +3,23 @@ name: build & deploy book (next)
 on:
   push:
     branches: [next]
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
       - name: Setup mdBook
-        uses: peaceiris/actions-mdbook@v1
+        uses: peaceiris/actions-mdbook@v2
         with:
           mdbook-version: "latest"
 
@@ -26,7 +30,7 @@ jobs:
       - name: Deploy to Github pages
         uses: peaceiris/actions-gh-pages@v3
         with:
-          deploy_key: ${{ secrets.BOOK_DEPLOY_KEY }}
-          external_repository: bevy-cheatbook/bevy-cheatbook.github.io
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
           destination_dir: next
           publish_dir: ./book

@@ -1,6 +1,6 @@
-# Unofficial Bevy Cheat Book
+# Unofficial Bevy Cheat Book Fork
 
-[Click here to read the book!](https://bevy-cheatbook.github.io)
+[Click here to read the book!](https://backroomlabs.github.io/bevy-cheatbook/)
 
 Concise practical reference to the Bevy game engine.
 
@@ -10,17 +10,15 @@ game development tasks.
 Designed to be easy to read, straight to the point, using simple language to
 focus on the important information.
 
-## Support Me
+## Attribution
 
-If you like this book, please consider supporting me via
-[GitHub Sponsors](https://github.com/sponsors/inodentry),
-[Patreon](https://patreon.com/iyesgames),
-[Bitcoin](bitcoin:bc1qaf32uqsg6mngw9g4aqc3l2jvuv46qx0zw2438p).
+This repository is a fork of the
+[Unofficial Bevy Cheat Book](https://github.com/bevy-cheatbook/bevy-cheatbook),
+created and maintained by [Ida Iyes](https://github.com/inodentry).
 
-I'd like to keep improving and maintaining this book, to provide a high-quality
-independent learning resource for the Bevy community.
-
-Your donation helps me work on such freely-available content. Thank you! ❤️
+The original project is available at
+[bevy-cheatbook.github.io](https://bevy-cheatbook.github.io/). This fork builds
+on that work and should preserve attribution to the original author and project.
 
 ## License
 
@@ -52,9 +50,11 @@ accepts your contribution, the MIT-0 license applies.
 
 ## Contributions
 
-Please file GitHub Issues for any wrong/confusing/misleading information, as
-well as suggestions for new content you'd like to be added to the book.
+Please file GitHub Issues in this fork for wrong, confusing, or misleading
+information, as well as suggestions for new content you'd like to be added to
+this version of the book.
 
-Non-trivial Pull Requests are *not* welcome. File issues instead.
+For the original book, please follow the upstream contribution guidance in the
+[Unofficial Bevy Cheat Book repository](https://github.com/bevy-cheatbook/bevy-cheatbook).
 
 See the [Contributing](./src/contributing.md) page for all the details.

@@ -5,4 +5,4 @@ src = "src"
 title = "Unofficial Bevy Cheat Book"
 
 [output.html]
-edit-url-template = "https://github.com/bevy-cheatbook/bevy-cheatbook/issues/new"
+edit-url-template = "https://github.com/backroomlabs/bevy-cheatbook/issues/new"
