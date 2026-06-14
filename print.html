@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-8b286d23.js";
+            window.path_to_searchindex_js = "searchindex-30d2e1da.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0a498079.js"></script>
+        <script src="toc-e8aa6cf7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -185,16 +185,11 @@ and discover the knowledge you need.</p>
 by official documentation, saving you the need to struggle with issues that
 others have figured out already!</p>
 <p>While it aims to be exhaustive, documenting an entire game engine is
-a monumental task. I focus my time on whatever I believe the community
-needs most.</p>
+a monumental task, and there are still many topics that could use more detail.</p>
 <p>Therefore, there are still a lot of omissions, both for basics and advanced
 topics. Nevertheless, I am confident this book will prove to be a valuable
 resource to you!</p>
 <p><em><strong>Welcome! May this book serve you well!</strong></em></p>
-<p>(don’t forget to
-<a class="github-button" href="https://github.com/bevy-cheatbook/bevy-cheatbook" data-icon="octicon-star" aria-label="Star bevy-cheatbook/bevy-cheatbook on GitHub">Star</a>
-the book’s <a href="https://github.com/bevy-cheatbook/bevy-cheatbook">GitHub repository</a>,
-and consider <a href="https://github.com/sponsors/inodentry">donating</a> 🙂)</p>
 <h2 id="how-to-use-this-book"><a class="header" href="#how-to-use-this-book">How to use this book</a></h2>
 <p>The pages in this book are not designed to be read in order. Each page covers
 a standalone topic. Feel free to jump to whatever interests you.</p>
@@ -230,24 +225,15 @@ is active, Bevy simply hasn’t yet had the time to mature.</p>
 <p><em>There are no stability guarantees and breaking changes happen often!</em></p>
 <p>Usually, it not hard to adapt to changes with new releases, but you have been
 warned!</p>
-<h2 id="support-bevy"><a class="header" href="#support-bevy">Support Bevy</a></h2>
-<p>If you like the Bevy Game Engine, you should consider donating to the project.</p>
-<p>You can do that via the <a href="https://bevyengine.org/donate">Bevy Foundation</a>.</p>
-<h2 id="support-me"><a class="header" href="#support-me">Support Me</a></h2>
-<p>I no longer maintain this book or actively work on anything Bevy-related.
-However, if you like the book and would like to send me a tip for having done
-this in the past, my sponsor links are still open.</p>
-<p><a href="https://github.com/sponsors/inodentry"><button class="ghsponsors-button">GitHub Sponsors</button></a>
-<a href="bitcoin:bc1qaf32uqsg6mngw9g4aqc3l2jvuv46qx0zw2438p"><button class="bitcoin-button">Bitcoin</button></a></p>
 <h2 id="license"><a class="header" href="#license">License</a></h2>
 <p>Copyright © 2021-2024 Ida Borisova (IyesGames)</p>
 <p>All code in the book is provided under the
-<a href="https://github.com/bevy-cheatbook/mit-0">MIT-0 License</a>.
+<a href="https://spdx.org/licenses/MIT-0.html">MIT-0 License</a>.
 At your option, you may also use it under the regular MIT License.</p>
 <p>The text of the book is provided under the
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
 <p>Exception: If used for the purpose of contribution to the “Official Bevy
-Project”, the entire content of the book may be used under the <a href="https://github.com/bevy-cheatbook/mit-0">MIT-0
+Project”, the entire content of the book may be used under the <a href="https://spdx.org/licenses/MIT-0.html">MIT-0
 License</a>.</p>
 <p>“Official Bevy Project” is defined as:</p>
 <ul>
@@ -1264,14 +1250,6 @@ a conditional-compilation attribute.</p>
     app.add_plugins(LogDiagnosticsPlugin::default());
 }</code></pre>
 <h2 id="in-game--on-screen-fps-counter"><a class="header" href="#in-game--on-screen-fps-counter">In-Game / On-Screen FPS counter</a></h2>
-<p>UPDATE! I have now released a Bevy plugin which provides a much better
-version of the code on this page, ready for you to use! Consider trying
-my <a href="https://github.com/IyesGames/iyes_perf_ui"><code>iyes_perf_ui</code></a> plugin!</p>
-<p>Bevy maintainers have expressed interest in upstreaming it, and we will
-try to make it official in the next Bevy release (0.14)!</p>
-<p>For now, I am also keeping the old code example below in the book, for
-completeness:</p>
-<hr>
 <p>You can use Bevy UI to create an in-game FPS counter.</p>
 <p>It is recommended that you create a new UI root (entity without
 a parent) with absolute positioning, so that you can control the
@@ -2492,7 +2470,7 @@ is set up for Rust, that might be all you need. This sub-chapter contains
 additional information that may be useful for Bevy development.</p>
 <p>If you have any tips/advice/configurations for your editor of choice,
 that you’d like to share with the community, please create a
-<a href="https://github.com/bevy-cheatbook/bevy-cheatbook/issues">GitHub Issue</a>, so we can add it to the book.
+<a href="https://github.com/backroomlabs/bevy-cheatbook/issues">GitHub Issue</a>, so we can add it to the book.
 If your editor is not in the list, I will add it.</p>
 <ul>
 <li><a href="/setup/editor/vscode.html">Visual Studio Code</a></li>
@@ -2520,7 +2498,7 @@ please consult
 <hr>
 <h1 id="visual-studio-code"><a class="header" href="#visual-studio-code">Visual Studio Code</a></h1>
 <p>If you are a VSCode user and you’d like something to be added to this page,
-please file a <a href="https://github.com/bevy-cheatbook/bevy-cheatbook/issues">GitHub Issue</a>.</p>
+please file a <a href="https://github.com/backroomlabs/bevy-cheatbook/issues">GitHub Issue</a>.</p>
 <h2 id="rust-language-support"><a class="header" href="#rust-language-support">Rust Language Support</a></h2>
 <p>For good Rust support, install the Rust Analyzer plugin.</p>
 <h3 id="speed-up-rust-analyzer"><a class="header" href="#speed-up-rust-analyzer">Speed Up Rust Analyzer</a></h3>
@@ -2599,7 +2577,7 @@ find the <code>assets</code>.</p>
 <pre><code class="language-json">"LD_LIBRARY_PATH": "${workspaceFolder}/target/debug/deps:${env:HOME}/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib",
 </code></pre>
 <p>(replace <code>stable-x86_64-unknown-linux-gnu</code> if you use a different toolchain/architecture)</p>
-<p>Windows: I don’t know. If you do, please <a href="https://github.com/bevy-cheatbook/bevy-cheatbook/issues">file an issue</a>!</p>
+<p>Windows: I don’t know. If you do, please <a href="https://github.com/backroomlabs/bevy-cheatbook/issues">file an issue</a>!</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <div class="table-wrapper">
 <table>
@@ -2619,7 +2597,7 @@ please consult
 <hr>
 <h1 id="jetbrains-rustrover-intellij-clion"><a class="header" href="#jetbrains-rustrover-intellij-clion">JetBrains (RustRover, IntelliJ, CLion)</a></h1>
 <p>If you are a JetBrains user and you’d like something to be added to this page,
-please file a <a href="https://github.com/bevy-cheatbook/bevy-cheatbook/issues">GitHub Issue</a>.</p>
+please file a <a href="https://github.com/backroomlabs/bevy-cheatbook/issues">GitHub Issue</a>.</p>
 <h2 id="rust-language-support-1"><a class="header" href="#rust-language-support-1">Rust Language Support</a></h2>
 <p>When using <a href="/programming/queries.html">queries</a>, type information gets lost due to Bevy relying
 on procedural macros. You can fix this by enabling <a href="https://github.com/intellij-rust/intellij-rust/issues/6908">procedural macro
@@ -2647,7 +2625,7 @@ please consult
 <hr>
 <h1 id="kakoune"><a class="header" href="#kakoune">Kakoune</a></h1>
 <p>If you are a Kakoune user and you’d like something to be added to this page,
-please file a <a href="https://github.com/bevy-cheatbook/bevy-cheatbook/issues">GitHub Issue</a>.</p>
+please file a <a href="https://github.com/backroomlabs/bevy-cheatbook/issues">GitHub Issue</a>.</p>
 <h2 id="rust-language-support-lsp-with-rust-analyzer"><a class="header" href="#rust-language-support-lsp-with-rust-analyzer">Rust Language Support (LSP with Rust Analyzer)</a></h2>
 <p>You can use <a href="https://github.com/kakoune-lsp/kakoune-lsp"><code>kakoune-lsp</code></a> with <code>rust-analyzer</code>.</p>
 <p>You want to install just the RA server, without the official VSCode plugin.</p>
@@ -2754,7 +2732,7 @@ please consult
 <hr>
 <h1 id="vim"><a class="header" href="#vim">Vim</a></h1>
 <p>If you are a Vim user and you’d like something to be added to this page,
-please file a <a href="https://github.com/bevy-cheatbook/bevy-cheatbook/issues">GitHub Issue</a>.</p>
+please file a <a href="https://github.com/backroomlabs/bevy-cheatbook/issues">GitHub Issue</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <div class="table-wrapper">
 <table>
@@ -2774,7 +2752,7 @@ please consult
 <hr>
 <h1 id="emacs"><a class="header" href="#emacs">Emacs</a></h1>
 <p>If you are an Emacs user and you’d like something to be added to this page,
-please file a <a href="https://github.com/bevy-cheatbook/bevy-cheatbook/issues">GitHub Issue</a>.</p>
+please file a <a href="https://github.com/backroomlabs/bevy-cheatbook/issues">GitHub Issue</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <div class="table-wrapper">
 <table>
@@ -13439,7 +13417,7 @@ please consult
 <h1 id="linux-desktop"><a class="header" href="#linux-desktop">Linux Desktop</a></h1>
 <p>If you have any additional Linux-specific knowledge,
 please help improve this page!</p>
-<p>Create Issues or PRs on <a href="https://github.com/bevy-cheatbook/bevy-cheatbook">GitHub</a>.</p>
+<p>Create Issues or PRs on <a href="https://github.com/backroomlabs/bevy-cheatbook">GitHub</a>.</p>
 <hr>
 <p>Desktop Linux is one of the best-supported platforms by Bevy.</p>
 <p>There are some development dependencies you may need to setup, depending on your
@@ -13504,7 +13482,7 @@ please consult
 <h1 id="macos-desktop"><a class="header" href="#macos-desktop">macOS Desktop</a></h1>
 <p>If you have any additional macOS-specific knowledge,
 please help improve this page!</p>
-<p>Create Issues or PRs on <a href="https://github.com/bevy-cheatbook/bevy-cheatbook">GitHub</a>.</p>
+<p>Create Issues or PRs on <a href="https://github.com/backroomlabs/bevy-cheatbook">GitHub</a>.</p>
 <hr>
 <p><a href="/setup/cross/macos-windows.html">See here if you also want to build Windows EXEs from macOS</a>.</p>
 <h2 id="known-pitfalls-3"><a class="header" href="#known-pitfalls-3">Known Pitfalls</a></h2>
@@ -13750,7 +13728,7 @@ please consult
 <h1 id="windows-desktop"><a class="header" href="#windows-desktop">Windows Desktop</a></h1>
 <p>If you have any additional Windows-specific knowledge,
 please help improve this page!</p>
-<p>Create Issues or PRs on <a href="https://github.com/bevy-cheatbook/bevy-cheatbook">GitHub</a>.</p>
+<p>Create Issues or PRs on <a href="https://github.com/backroomlabs/bevy-cheatbook">GitHub</a>.</p>
 <hr>
 <p>Windows is one of the best-supported platforms by Bevy.</p>
 <p>Both the MSVC and the GNU compiler toolchains should work.</p>
@@ -14007,7 +13985,7 @@ you can use to make measurements.</p>
 <p>For additional information and more techniques, refer to the Code Size
 chapter in the <a href="https://rustwasm.github.io/docs/book/reference/code-size.html">Rust WASM book</a>.</p>
 <p>Do you know of more WASM size-optimization techniques? Post about them in the
-<a href="https://github.com/bevy-cheatbook/bevy-cheatbook">GitHub Issue Tracker</a> so that they can be added to this page!</p>
+<a href="https://github.com/backroomlabs/bevy-cheatbook">GitHub Issue Tracker</a> so that they can be added to this page!</p>
 <h2 id="compiling-for-size-instead-of-speed"><a class="header" href="#compiling-for-size-instead-of-speed">Compiling for size instead of speed</a></h2>
 <p>You can change the optimization profile of the compiler, to tell it to
 prioritize small output size, rather than performance.</p>
@@ -14554,8 +14532,8 @@ please consult
 
 <hr>
 <h1 id="credits"><a class="header" href="#credits">Credits</a></h1>
-<p>While the majority of this book was authored by me, Ida Iyes (<code>@inodentry</code>), a
-number of folks have made large contributions to help! Thank you all so much! ❤️</p>
+<p>This book originated with work by Ida Iyes (<code>@inodentry</code>). A number of folks
+have made large contributions to help. Thank you all.</p>
 <hr>
 <ul>
 <li>Alice I. Cecile <code>@alice-i-cecile</code>: review, advice, reporting lots of good suggestions</li>
@@ -14563,10 +14541,7 @@ number of folks have made large contributions to help! Thank you all so much! �
 <li><code>@Zaszi</code>: writing the initial draft of the WASM chapter</li>
 <li><code>@skairunner</code> and <code>@mirenbharta</code>: developing the Pan+Orbit camera example</li>
 </ul>
-<p>Thanks to everyone who has submitted <a href="https://github.com/bevy-cheatbook/bevy-cheatbook/issues">GitHub issues</a>!</p>
-<hr>
-<p>Big thanks to all <a href="https://github.com/sponsors/inodentry">sponsors</a>! ❤️</p>
-<p>Thanks to you, I can actually keep working on this book, improving and maintaining it!</p>
+<p>Thanks to everyone who has submitted <a href="https://github.com/backroomlabs/bevy-cheatbook/issues">GitHub issues</a>!</p>
 <hr>
 <p>And of course, the biggest thanks goes to the <a href="https://github.com/bevyengine/bevy">Bevy project</a>
 itself and its founder, <code>@cart</code>, for creating this awesome community and
@@ -14589,21 +14564,9 @@ please consult
 </p>
 
 <hr>
-<h1 id="contact-me"><a class="header" href="#contact-me">Contact Me</a></h1>
-<p>You can find me in the following places:</p>
-<ul>
-<li>Discord: <code>@iyesgames</code>, old: <code>Ida Iyes#0981</code></li>
-<li>Mastodon: <a href="https://mastodon.gamedev.place/@iyes"><code>@iyes@mastodon.gamedev.place</code></a></li>
-<li>GitHub: <a href="https://github.com/inodentry"><code>@inodentry</code></a></li>
-<li>Reddit: <a href="https://reddit.com/u/iyesgames"><code>iyesgames</code></a></li>
-<li>E-mail: iyesgames dot social at gmail (sorry, i’m writing it out like this to avoid spam bots)</li>
-</ul>
-<p>For improvements or fixes to this book, please file an issue
-on <a href="https://github.com/bevy-cheatbook/bevy-cheatbook/issues">GitHub</a>.</p>
-<hr>
-<p>If you need help with Bevy or Rust, I offer private tutoring.
-Reach out if you are interested, to discuss rates and how I
-could best help you. :)</p>
+<h1 id="contact"><a class="header" href="#contact">Contact</a></h1>
+<p>For improvements or fixes to this book, please file an issue on
+<a href="https://github.com/backroomlabs/bevy-cheatbook/issues">GitHub</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <div class="table-wrapper">
 <table>
@@ -14645,31 +14608,27 @@ please consult
 <p>Be civil. If you need a code of conduct, have a look at Bevy’s.</p>
 <p>If you have any suggestions for the book, such as ideas for new content, or
 if you notice anything that is incorrect or misleading, please file issues in
-<a href="https://github.com/bevy-cheatbook/bevy-cheatbook">the GitHub repository</a>!</p>
+<a href="https://github.com/backroomlabs/bevy-cheatbook">the GitHub repository</a>!</p>
 <h2 id="github-issues"><a class="header" href="#github-issues">GitHub Issues</a></h2>
 <p>If you want something to be added or changed in the book, <em>file an issue!</em> Tell
-me what you want, and I will figure out how to present it in the book. If you
-have some code snippet or other thing you want to include, you can
-put it in the issue.</p>
-<p>That sort of workflow works much better for me, compared to Pull Requests. I am
-quite opinionated and meticulous about how everything is presented in the book,
-so I often can’t just merge/accept things as written by someone else.</p>
+us what you want, and include any code snippet or other thing you want to
+include in the issue.</p>
+<p>That sort of workflow works well for discussing the shape of new content before
+it is added to the book.</p>
 <h2 id="github-pull-requests"><a class="header" href="#github-pull-requests">GitHub Pull Requests</a></h2>
 <p><strong>PLEASE DO NOT CREATE PULL REQUESTS FOR BOOK CONTENT.</strong></p>
 <p>The only exception to this might be trivial fixes. If you are just fixing
 a typo or small mistake, or a bug in some code example, that’s fine.</p>
-<p>If you are adding or changing any of the book content, your PR will probably be
-ignored or closed. I will probably treat it like I do issues: go do the thing
-myself eventually, and then close your PR.</p>
+<p>If you are adding or changing substantial book content, please open an issue
+first so the change can be discussed before review.</p>
 <h2 id="licensing"><a class="header" href="#licensing">Licensing</a></h2>
 <p>To avoid complications with copyright and licensing, you agree to provide
-any contributions you make to the project under the <a href="https://github.com/bevy-cheatbook/mit-0">MIT-0 No Attribution
+any contributions you make to the project under the <a href="https://spdx.org/licenses/MIT-0.html">MIT-0 No Attribution
 License</a>.</p>
 <p>Note that this allows your work to be relicensed without preserving your
 copyright.</p>
-<p>As described previously, the actual published content in the book will be my
-own derivative work based on your contributions. I will license it consistently
-with the rest of the book; see: <a href="#license">License</a>.</p>
+<p>Published content will be licensed consistently with the rest of the book; see:
+<a href="#license">License</a>.</p>
 
                     </main>
 
