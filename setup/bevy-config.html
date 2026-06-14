@@ -1,0 +1,488 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Customizing Bevy (features, modularity) - Unofficial Bevy Cheat Book</title>
+
+
+        <!-- Custom HTML head -->
+        <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-0392ca55.css">
+        <link rel="stylesheet" href="../css/chrome-fc474251.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-8b286d23.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-0a498079.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Unofficial Bevy Cheat Book</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/backroomlabs/bevy-cheatbook/issues/new" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <span class=fa-svg id="git-edit-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M421.7 220.3l-11.3 11.3-22.6 22.6-205 205c-6.6 6.6-14.8 11.5-23.8 14.1L30.8 511c-8.4 2.5-17.5 .2-23.7-6.1S-1.5 489.7 1 481.2L38.7 353.1c2.6-9 7.5-17.2 14.1-23.8l205-205 22.6-22.6 11.3-11.3 33.9 33.9 62.1 62.1 33.9 33.9zM96 353.9l-9.3 9.3c-.9 .9-1.6 2.1-2 3.4l-25.3 86 86-25.3c1.3-.4 2.5-1.1 3.4-2l9.3-9.3H112c-8.8 0-16-7.2-16-16V353.9zM453.3 19.3l39.4 39.4c25 25 25 65.5 0 90.5l-14.5 14.5-22.6 22.6-11.3 11.3-33.9-33.9-62.1-62.1L314.3 67.7l11.3-11.3 22.6-22.6 14.5-14.5c25-25 65.5-25 90.5 0z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <div class="table-wrapper">
+<table>
+<thead>
+<tr><th><a href="/introduction.html#maintenance-policy">Bevy Version:</a></th><th><a href="https://bevyengine.org/news/bevy-0-16">0.16</a></th><th>(outdated!)</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+<p style="text-align: center;">
+This entire book is outdated and no longer maintained. I am keeping it online, in case
+anyone still finds any of the information in it useful. To adapt to newer versions of Bevy,
+please consult
+<a href="https://bevyengine.org/learn/migration-guides/0-15-to-0-16/">Bevy's migration guides</a>.
+</p>
+
+<hr>
+<h1 id="configuring-bevy"><a class="header" href="#configuring-bevy">Configuring Bevy</a></h1>
+<p>Bevy is very modular and configurable. It is implemented as many separate
+cargo crates, allowing you to remove the parts you don’t need. Higher-level
+functionality is built on top of lower-level foundational crates, and can
+be disabled or replaced with alternatives.</p>
+<p>The lower-level core crates (like the Bevy ECS) can also be used completely
+standalone, or integrated into otherwise non-Bevy projects.</p>
+<h2 id="bevy-cargo-features"><a class="header" href="#bevy-cargo-features">Bevy Cargo Features</a></h2>
+<p>You can enable/disable various parts of Bevy using cargo features.</p>
+<p>Many common features are enabled by default. Unfortunately, Cargo does not
+let you just disable individual default features. If you want to disable
+some of them, you need to disable all of them and re-enable the ones you need.</p>
+<p>This is highly recommended if you are developing a library crate. It is also
+a good way to reduce binary sizes, if you care about that.</p>
+<p>Here is how you might configure your Bevy:</p>
+<pre><code class="language-toml">[dependencies.bevy]
+version = "0.12"
+# Disable the default features if there are any that you do not want
+default-features = false
+features = [
+  # These are the default features:
+  # (re-enable whichever you like)
+
+  # Parts of Bevy:
+  "animation",                   # Enable animation for everything that supports it
+  "bevy_asset",                  # Asset management
+  "bevy_audio",                  # Audio support
+  "bevy_color",                  # Color management
+  "bevy_core_pipeline",          # Bevy's GPU rendering architecture
+  "bevy_gilrs",                  # Gamepad/controller support
+  "bevy_gizmos",                 # Gizmos (drawing debug lines and shapes)
+  "bevy_image",                  # Image support
+  "bevy_input_focus",            # Input focusing system for UI
+  "bevy_log",                    # Logging to console
+  "bevy_mesh_picking_backend",   # 3D mesh picking (selection by cursor)
+  "bevy_pbr",                    # 3D rendering and Physically Based Shading
+  "bevy_picking",                # Picking (selection of objects by cursor)
+  "bevy_render",                 # GPU support (based on `wgpu`)
+  "bevy_scene",                  # ECS Scenes
+  "bevy_sprite",                 # 2D rendering (sprites, meshes, text)
+  "bevy_sprite_picking_backend", # 2D sprite picking (selection by cursor)
+  "bevy_state",                  # App state management
+  "bevy_text",                   # Text rendering
+  "bevy_ui",                     # UI toolkit
+  "bevy_ui_picking_backend",     # UI node picking (selection by cursor)
+  "bevy_window",                 # Window management
+  "bevy_winit",                  # Cross-platform window management support
+
+  # Low-level tunables
+  "std",            # Use the Rust standard library (important!)
+  "async_executor", # Enable the Async Executor (Bevy task pools)
+  "multi_threaded", # Enable CPU multithreading
+  "sysinfo_plugin", # Support CPU and RAM usage diagnostics
+  "custom_cursor",  # Support custom cursors
+
+  # Platform-Specific
+  "x11",                   # Linux: Support X11 windowing system
+  "android_shared_stdcxx", # Android: use shared C++ library
+  "android-game-activity", # Android: use GameActivity instead of NativeActivity
+  "webgl2",                # Web: use WebGL2 instead of WebGPU
+
+  # Built-in Data
+  "default_font",       # Built-in default font for UI (Fira Mono)
+  "smaa_luts",          # Support SMAA antialiasing
+  "tonemapping_luts",   # Support different camera Tonemapping modes (enables KTX2+zstd)
+
+  # Asset File Format Support
+  "bevy_gltf", # GLTF 3D asset support
+  "png",       # PNG image format for simple 2D images
+  "hdr",       # HDR image format
+  "ktx2",      # KTX2 format for GPU texture data
+  "zstd",      # ZSTD compression support in KTX2 files
+  "vorbis",    # Audio: OGG Vorbis
+
+
+  # These are other (non-default) features that may be of interest:
+  # (add any of these that you need)
+
+  # General Bevy features
+  "ghost_nodes", # UI ghost nodes
+
+  # Low level tunables
+  "async-io",             # Use `async-io` instead of `futures-lite`
+  "serialize",            # Support for `serde` Serialize/Deserialize
+  "subpixel_glyph_atlas", # Subpixel antialiasing for text/fonts
+  "reflect_documentation", # Documentation reflection support
+  "reflect_functions",    # Function reflection support
+
+  # Platform-Specific
+  "wayland",                  # Linux: Support Wayland windowing system
+  "accesskit_unix",           # UNIX-like: AccessKit Accessibility Framework support
+  "android-native-activity",  # Android: Use NativeActivity instead of GameActivity
+  "spirv_shader_passthrough", # Vulkan: allow direct loading of SPIR-V shader blobs without validation
+  "webgpu",                   # Web: use the faster, modern, experimental WebGPU API instead of WebGL2
+  "statically-linked-dxc",    # Windows: embed the DirectX Shader Compiler into your game binary
+  "web",                      # Web platform integration
+  "libm",                     # Use libm for math on non-std / embedded platforms
+  "critical-section",         # For supporting no-std / embedded
+  "default_no_std",
+
+  # Graphics/rendering features (may cause issues on old/weak GPUs)
+  "experimental_pbr_pcss", # PCSS shadow filtering
+  "meshlet",               # Meshlet / virtual geometry rendering (like Unreal's Nanite)
+  "pbr_anisotropy_texture", # Support Anisotropy Map texture
+  "pbr_multi_layer_material_textures", # Support multi-layer textures
+  "pbr_specular_textures",  # Support specular map textures
+  "pbr_transmission_textures", # Support textures for light transimssion (translucency)
+
+  # Development features
+  "dynamic_linking",     # Dynamic linking for faster compile-times
+  "asset_processor",     # Enable asset processing support
+  "bevy_debug_stepping", # Enable stepping through ECS systems for debugging
+  "bevy_dev_tools",      # Extra dev functionality (like FPS overlay)
+  "bevy_remote",         # Enable BRP (Bevy Remote Protocol) for integration with editors and external dev tools
+  "file_watcher",        # Asset hot-reloading
+  "meshlet_processor",   # Asset processor to convert meshes into meshlet format
+  "glam_assert",         # Math validation / debug assertions
+  "debug_glam_assert",   # Math validation / debug assertions
+  "bevy_ui_debug",       # UI debugging functionality
+  "bevy_ci_testing",     # For testing of Bevy itself in CI
+  "embedded_watcher",    # Hot-reloading for Bevy's internal/builtin assets
+  "configurable_error_handler",
+  "trace",               # Enable tracing
+  "trace_chrome",        # Enable tracing using the Chrome backend
+  "trace_tracy",         # Enable tracing using Tracy
+  "trace_tracy_memory",  # Enable memory tracking for Tracy
+  "track_location",      # Enable location tracking
+  "detailed_trace",      # Extra verbose tracing
+
+  # Asset File Format Support
+  "basis-universal", # Basis Universal GPU texture compression format
+  "bmp",  # Uncompressed BMP image format
+  "dds",  # DDS (DirectX) format for GPU textures, alternative to KTX2
+  "exr",  # OpenEXR advanced image format
+  "ff",   # FF image support
+  "flac", # Audio: FLAC lossless format
+  "gif",  # GIF legacy image format
+  "ico",  # ICO image format (Windows icons)
+  "jpeg", # JPEG lossy format for photos
+  "mp3",  # Audio: MP3 format (not recommended)
+  "minimp3", # Alternative MP3 decoder
+  "pnm",  # PNM (pam, pbm, pgm, ppm) image format
+  "qoi",  # QOI image format
+  "shader_format_glsl",  # GLSL shader support
+  "shader_format_spirv", # SPIR-V shader support
+  "shader_format_wesl",  # WESL (Extended WGSL) shader support
+  "tga",  # Truevision Targa image format
+  "tiff", # TIFF image format
+  "wav",  # Audio: Uncompressed WAV
+  "webp", # WebP image format
+  "zlib", # zlib compression support in KTX2 files
+  "symphonia-aac", # AAC audio format (via Symphonia library)
+  "symphonia-flac", # Alternative FLAC audio decoder (via Symphonia library)
+  "symphonia-isomp4", # MP4 format (via Symphonia library)
+  "symphonia-vorbis", # Alternative Ogg Vorbis audio support (via Symphonia library)
+  "symphonia-wav", # Alternative WAV audio support (via Symphonia library)
+  "symphonia-all", # All Audio formats supported by the Symphonia library
+]
+</code></pre>
+<p>(See <a href="https://docs.rs/crate/bevy/0.16.0/features">here</a> for a full list of Bevy’s cargo features.)</p>
+<h3 id="graphics--rendering"><a class="header" href="#graphics--rendering">Graphics / Rendering</a></h3>
+<p>For a graphical application or game (most Bevy projects), you can
+include <code>bevy_winit</code> and your selection of Rendering features. For
+<a href="/platforms/linux.html">Linux</a> support, you need at least one of <code>x11</code> or <code>wayland</code>.</p>
+<p><code>bevy_render</code> and <code>bevy_core_pipeline</code> are required for any application using
+Bevy rendering. They are automatically added if you enable higher-level stuff
+like <code>bevy_ui</code>, <code>bevy_pbr</code>, <code>bevy_sprite</code>, etc.</p>
+<p>If you only need 2D and no 3D, add <code>bevy_sprite</code>.</p>
+<p>If you only need 3D and no 2D, add <code>bevy_pbr</code>. If you are <a href="/3d/gltf.html">loading 3D models
+from GLTF files</a>, add <code>bevy_gltf</code>.</p>
+<p>If you are using Bevy UI, you need <code>bevy_text</code> and <code>bevy_ui</code>. <code>default_font</code>
+embeds a simple font file, which can be useful for prototyping, so you don’t
+need to have a font asset in your project. In a real project, you probably
+want to use your own fonts, so your text can look good with your game’s art
+style. In that case, you can disable the <code>default_font</code> feature.</p>
+<p>If you want to draw debug lines and shapes on-screen, add <code>bevy_gizmos</code>.</p>
+<p>If you don’t need any graphics (like for a dedicated game server, scientific
+simulation, etc.), you may remove all of these features.</p>
+<h3 id="file-formats"><a class="header" href="#file-formats">File Formats</a></h3>
+<p>You can use the relevant cargo features to enable/disable support for loading
+assets with various different file formats.</p>
+<p>See <a href="/builtins.html#file-formats">here</a> for more information.</p>
+<h3 id="input-devices"><a class="header" href="#input-devices">Input Devices</a></h3>
+<p>If you do not care about <a href="/input/gamepad.html">gamepad (controller/joystick)</a>
+support, you can disable <code>bevy_gilrs</code>.</p>
+<h3 id="platform-specific"><a class="header" href="#platform-specific">Platform-specific</a></h3>
+<h4 id="linux-windowing-backend"><a class="header" href="#linux-windowing-backend">Linux Windowing Backend</a></h4>
+<p>On <a href="/platforms/linux.html">Linux</a>, you can choose to support X11, Wayland,
+or both. Only <code>x11</code> is enabled by default, as it is the legacy system
+that should be compatible with most/all distributions, to make your builds
+smaller and compile faster. You might want to additionally enable <code>wayland</code>,
+to fully and natively support modern Linux environments. This will add a few
+extra transitive dependencies to your project.</p>
+<p>Some Linux distros or platforms might struggle with X11 and work better with
+Wayland. You should enable both for best compatibility.</p>
+<h4 id="webgpu-vs-webgl2"><a class="header" href="#webgpu-vs-webgl2">WebGPU vs WebGL2</a></h4>
+<p>On [Web/WASM][platform::web], you have a choice between these two rendering backends.</p>
+<p>WebGPU is the modern experimental solution, offering good performance and
+full feature support, but browser support for it is limited (only known to
+work in very recent versions of Chrome and Firefox nightly).</p>
+<p>WebGL2 gives the best compatibility with all browsers, but has worse performance
+and some limitations on what kinds of graphics features you can use in Bevy.</p>
+<p>The <code>webgl2</code> cargo feature selects WebGL2, <code>webgpu</code> selects WebGPU. Also
+consider enabling <code>web</code> for general web support.</p>
+<h3 id="development-features"><a class="header" href="#development-features">Development Features</a></h3>
+<p>While you are developing your project, these features might be useful:</p>
+<h4 id="asset-hot-reloading-and-processing"><a class="header" href="#asset-hot-reloading-and-processing">Asset hot-reloading and processing</a></h4>
+<p>The <code>file_watcher</code> feature enables support for <a href="/assets/hot-reload.html">hot-reloading of
+assets</a>, supported on desktop platforms.</p>
+<p>The <code>asset_processor</code> feature enables support for <a href="/assets/processing.html">asset
+processing</a>, allowing you to automatically convert and
+optimize assets during development.</p>
+<h4 id="dynamic-linking"><a class="header" href="#dynamic-linking">Dynamic Linking</a></h4>
+<p><code>dynamic_linking</code> causes Bevy to be built and linked as a shared/dynamic
+library. This will make recompilation <em>much</em> faster during development.</p>
+<p>This is only supported on desktop platforms. Known to work very well on Linux.
+Windows and macOS are also supported, but are less tested and have had issues in
+the past.</p>
+<p>It is not recommended to enable this for release builds you intend to publish
+to other people, unless you have a very good special reason to and you know
+what you are doing. It introduces unneeded complexity (you need to bundle
+extra files) and potential for things to not work correctly. You should only
+use it during development.</p>
+<p>For this reason, it may be convenient to specify the feature as a commandline
+option to <code>cargo</code>, instead of putting it in your <code>Cargo.toml</code>. Simply run your
+project like this:</p>
+<pre><code class="language-sh">cargo run --features bevy/dynamic_linking
+</code></pre>
+<p>You could also add this to your <a href="/setup/editor.html">IDE/editor configuration</a>.</p>
+<h4 id="tracing"><a class="header" href="#tracing">Tracing</a></h4>
+<p>The <code>trace</code> feature is useful for profiling and diagnosing performance issues.</p>
+<p><code>trace_chrome</code> and <code>trace_tracy</code> choose the backend you want to use to
+visualize the traces.</p>
+<p>See <a href="https://github.com/bevyengine/bevy/blob/main/docs/profiling.md">Bevy’s official docs on profiling</a> to learn more.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../setup/editor/emacs.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../setup/unofficial-plugins.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../setup/editor/emacs.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../setup/unofficial-plugins.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-c22b7243.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
