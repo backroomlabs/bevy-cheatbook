@@ -26,7 +26,6 @@
 [bevy::contributing]: https://bevyengine.org/learn/contribute/introduction/
 [bevy::discord]: https://discord.gg/bevy
 [bevy::examples]: https://github.com/bevyengine/bevy/tree/latest/examples#examples
-[bevy::foundation]: https://bevyengine.org/donate
 [bevy::getting-started]: https://bevyengine.org/learn/book/getting-started/setup/
 [bevy::ghdiscussions]: https://github.com/bevyengine/bevy/discussions
 [bevy::jam-01]: https://itch.io/jam/bevy-jam-1/entries
@@ -43,9 +42,6 @@
 [bevy::system-test]: https://github.com/bevyengine/bevy/blob/main/tests/how_to_test_systems.rs
 [bevy::website]: https://bevyengine.org
 [cargo::9994]: https://github.com/rust-lang/cargo/issues/9994
-[cb::1]: https://github.com/bevy-cheatbook/bevy-cheatbook/pull/1
-[cb::64]: https://github.com/bevy-cheatbook/bevy-cheatbook/pull/64
-[cb::cookbook::2]: https://github.com/bevy-cheatbook/bevy-cookbook/pull/2
 [docs::async-channel]: https://docs.rs/async-channel/latest/async_channel/
 [docs::crossbeam]: https://docs.rs/crossbeam/latest/crossbeam/
 [ghpages::docs]: https://docs.github.com/en/pages
@@ -74,8 +70,8 @@
 [project::binaryen]: https://github.com/WebAssembly/binaryen
 [project::blender]: https://www.blender.org/
 [project::blenvy]: https://github.com/kaosat-dev/Blenvy
-[project::cb]: https://github.com/bevy-cheatbook/bevy-cheatbook
-[project::cb::issues]: https://github.com/bevy-cheatbook/bevy-cheatbook/issues
+[project::cb]: https://github.com/backroomlabs/bevy-cheatbook
+[project::cb::issues]: https://github.com/backroomlabs/bevy-cheatbook/issues
 [project::console_error_panic_hook]: https://github.com/rustwasm/console_error_panic_hook
 [project::create-dmg]: https://github.com/create-dmg/create-dmg
 [project::dxc::download]: https://github.com/microsoft/DirectXShaderCompiler/releases/latest
@@ -83,9 +79,6 @@
 [project::fundsp]: https://github.com/SamiPerttu/fundsp
 [project::gilrs]: https://gitlab.com/gilrs-project/gilrs
 [project::homebrew]: https://brew.sh
-[project::iyes_loopless]: https://github.com/IyesGames/iyes_loopless
-[project::iyes_perf_ui]: https://github.com/IyesGames/iyes_perf_ui
-[project::iyes_progress]: https://github.com/IyesGames/iyes_progress
 [project::kakoune-lsp]: https://github.com/kakoune-lsp/kakoune-lsp
 [project::kira]: https://github.com/tesselode/kira
 [project::klafsa]: https://github.com/superdump/klafsa
@@ -104,6 +97,5 @@
 [rust::getting-started]: https://www.rust-lang.org/learn/get-started
 [rustup]: https://rustup.rs
 [rustwasmbook::code-size]: https://rustwasm.github.io/docs/book/reference/code-size.html
-[sponsors]: https://github.com/sponsors/inodentry
 [winit::1550]: https://github.com/rust-windowing/winit/issues/1550
 [winit::1737]: https://github.com/rust-windowing/winit/issues/1737

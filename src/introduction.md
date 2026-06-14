@@ -13,19 +13,13 @@ by official documentation, saving you the need to struggle with issues that
 others have figured out already!
 
 While it aims to be exhaustive, documenting an entire game engine is
-a monumental task. I focus my time on whatever I believe the community
-needs most.
+a monumental task, and there are still many topics that could use more detail.
 
 Therefore, there are still a lot of omissions, both for basics and advanced
 topics. Nevertheless, I am confident this book will prove to be a valuable
 resource to you!
 
 ***Welcome! May this book serve you well!***
-
-(don't forget to
-<a class="github-button" href="https://github.com/bevy-cheatbook/bevy-cheatbook" data-icon="octicon-star" aria-label="Star bevy-cheatbook/bevy-cheatbook on GitHub">Star</a>
-the book's [GitHub repository][project::cb],
-and consider [donating](https://github.com/sponsors/inodentry) 🙂)
 
 ## How to use this book
 
@@ -81,27 +75,12 @@ is active, Bevy simply hasn't yet had the time to mature.
 Usually, it not hard to adapt to changes with new releases, but you have been
 warned!
 
-## Support Bevy
-
-If you like the Bevy Game Engine, you should consider donating to the project.
-
-You can do that via the [Bevy Foundation][bevy::foundation].
-
-## Support Me
-
-I no longer maintain this book or actively work on anything Bevy-related.
-However, if you like the book and would like to send me a tip for having done
-this in the past, my sponsor links are still open.
-
-<a href="https://github.com/sponsors/inodentry"><button class="ghsponsors-button">GitHub Sponsors</button></a>
-<a href="bitcoin:bc1qaf32uqsg6mngw9g4aqc3l2jvuv46qx0zw2438p"><button class="bitcoin-button">Bitcoin</button></a>
-
 ## License
 
 Copyright © 2021-2024 Ida Borisova (IyesGames)
 
 All code in the book is provided under the
-[MIT-0 License](https://github.com/bevy-cheatbook/mit-0).
+[MIT-0 License](https://spdx.org/licenses/MIT-0.html).
 At your option, you may also use it under the regular MIT License.
 
 The text of the book is provided under the
@@ -109,7 +88,7 @@ The text of the book is provided under the
 
 Exception: If used for the purpose of contribution to the "Official Bevy
 Project", the entire content of the book may be used under the [MIT-0
-License](https://github.com/bevy-cheatbook/mit-0).
+License](https://spdx.org/licenses/MIT-0.html).
 
 "Official Bevy Project" is defined as:
  - Contents of the Git repository hosted at [https://github.com/bevyengine/bevy](https://github.com/bevyengine/bevy)

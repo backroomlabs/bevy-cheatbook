@@ -157,7 +157,7 @@
 
 ---
 
-[Contact Me](./contact.md)
+[Contact](./contact.md)
 
 ---
 

@@ -2,8 +2,8 @@
 
 # Credits
 
-While the majority of this book was authored by me, Ida Iyes (`@inodentry`), a
-number of folks have made large contributions to help! Thank you all so much! ❤️
+This book originated with work by Ida Iyes (`@inodentry`). A number of folks
+have made large contributions to help. Thank you all.
 
 ---
 
@@ -13,12 +13,6 @@ number of folks have made large contributions to help! Thank you all so much! �
  - `@skairunner` and `@mirenbharta`: developing the Pan+Orbit camera example
 
 Thanks to everyone who has submitted [GitHub issues][project::cb::issues]!
-
----
-
-Big thanks to all [sponsors]! ❤️ 
-
-Thanks to you, I can actually keep working on this book, improving and maintaining it!
 
 ---
 

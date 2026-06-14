@@ -11,13 +11,11 @@ if you notice anything that is incorrect or misleading, please file issues in
 ## GitHub Issues
 
 If you want something to be added or changed in the book, *file an issue!* Tell
-me what you want, and I will figure out how to present it in the book. If you
-have some code snippet or other thing you want to include, you can
-put it in the issue.
+us what you want, and include any code snippet or other thing you want to
+include in the issue.
 
-That sort of workflow works much better for me, compared to Pull Requests. I am
-quite opinionated and meticulous about how everything is presented in the book,
-so I often can't just merge/accept things as written by someone else.
+That sort of workflow works well for discussing the shape of new content before
+it is added to the book.
 
 ## GitHub Pull Requests
 
@@ -26,20 +24,18 @@ so I often can't just merge/accept things as written by someone else.
 The only exception to this might be trivial fixes. If you are just fixing
 a typo or small mistake, or a bug in some code example, that's fine.
 
-If you are adding or changing any of the book content, your PR will probably be
-ignored or closed. I will probably treat it like I do issues: go do the thing
-myself eventually, and then close your PR.
+If you are adding or changing substantial book content, please open an issue
+first so the change can be discussed before review.
 
 ## Licensing
 
 To avoid complications with copyright and licensing, you agree to provide
 any contributions you make to the project under the [MIT-0 No Attribution
-License](https://github.com/bevy-cheatbook/mit-0).
+License](https://spdx.org/licenses/MIT-0.html).
 
 Note that this allows your work to be relicensed without preserving your
 copyright.
 
-As described previously, the actual published content in the book will be my
-own derivative work based on your contributions. I will license it consistently
-with the rest of the book; see: [License](./introduction.md#license).
+Published content will be licensed consistently with the rest of the book; see:
+[License](./introduction.md#license).
 
